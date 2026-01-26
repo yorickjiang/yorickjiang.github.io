@@ -4,6 +4,33 @@
   
     
     <entry>
+      <title>GoDOG-Documentation</title>
+      <link href="/2026/01/26/godog-documentation/"/>
+      <url>/2026/01/26/godog-documentation/</url>
+      
+        <content type="html"><![CDATA[<blockquote><p>GoDOG (Golang Downloader Of GNSS)，是一款用Go语言开发的GNSS数据下载软件。本文是该软件的使用说明。</p></blockquote>]]></content>
+      
+      
+      <categories>
+          
+          <category> golang </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> golang </tag>
+            
+            <tag> GNSS </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>WSL环境迁移</title>
       <link href="/2023/11/18/wsl-huan-jing-qian-yi/"/>
       <url>/2023/11/18/wsl-huan-jing-qian-yi/</url>
