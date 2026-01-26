@@ -517,12 +517,12 @@ GoDOG (Golang Downloader Of GNSS)，是一款用Go语言开发的GNSS数据下�
 <li><strong>unzip</strong> 实现“.gz”与“.Z”等常用压缩格式的文件解压功能</li>
 </ul>
 <p>　　Go语言编译器安装完毕以后，在src文件夹下打开终端，输入以下命令编译GoDOG：</p>
-<pre class="line-numbers language-shell" data-language="shell"><code class="language-shell">go build -o ../GoDOG ./main<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<pre class="line-numbers language-shell" data-language="shell"><code class="language-shell">go build -o <span class="token punctuation">..</span>/GoDOG ./main<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 
 <p>上述命令中，“../GoDOG”表示编译生成的可执行程序将位于src的上级路径，且可执行程序的名字为“GoDOG”。</p>
 <h3 id="2-3-编译ToDOG"><a href="#2-3-编译ToDOG" class="headerlink" title="2.3 编译ToDOG"></a>2.3 编译ToDOG</h3><p>　　GoDOG的代码除src文件夹外，还有一个tool文件夹，该文件夹为辅助工具“ToDOG”的代码。tool文件夹的结构如下图所示：<br><img src="/images/GoDOG/tree_tool.png" width="150"></p>
 <p>　　ToDOG的编译方式与GoDOG类似，在tool文件夹下打开终端，输入以下命令：</p>
-<pre class="line-numbers language-shell" data-language="shell"><code class="language-shell">go build -o ../ToDOG ./main<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<pre class="line-numbers language-shell" data-language="shell"><code class="language-shell">go build -o <span class="token punctuation">..</span>/ToDOG ./main<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 
 <p>　　目前，ToDOG的主要功能为获取IGS官网上的IGS/MGEX监测站的信息，并将这些信息保存为json文件。</p>
 <h2 id="3-使用方法"><a href="#3-使用方法" class="headerlink" title="3. 使用方法"></a>3. 使用方法</h2><h3 id="3-1-ToDOG"><a href="#3-1-ToDOG" class="headerlink" title="3.1 ToDOG"></a>3.1 ToDOG</h3><p>　　ToDOG用于为GoDOG提供IGS/MGEX监测站的信息文件，该文件可为GoDOG建立IGS/MGEX监测站长短名间的映射关系。终端执行命令：</p>
