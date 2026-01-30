@@ -4,7 +4,7 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="keywords" content="GoDOG使用说明, My Third Universe">
+    <meta name="keywords" content="GoDOG使用说明, Yorick Jiang&#39;s Blog">
     <meta name="description" content="
 GoDOG (Golang Downloader Of GNSS)，是一款用Go语言开发的GNSS数据下载软件。本文是该软件的使用说明。
 
@@ -23,7 +23,7 @@ GoDOG (Golang Downloader Of GNSS)，是一款用Go语言开发的GNSS数据下�
 
     
 
-    <title>GoDOG使用说明 | My Third Universe</title>
+    <title>GoDOG使用说明 | Yorick Jiang&#39;s Blog</title>
     <link rel="icon" type="image/png" href="/favicon.png">
 
     <link rel="stylesheet" type="text/css" href="/libs/awesome/css/all.min.css">
@@ -50,7 +50,7 @@ GoDOG (Golang Downloader Of GNSS)，是一款用Go语言开发的GNSS数据下�
                     
                     <img src="/medias/logo.png" class="logo-img" alt="LOGO">
                     
-                    <span class="logo-span">My Third Universe</span>
+                    <span class="logo-span">Yorick Jiang&#39;s Blog</span>
                 </a>
             </div>
             
@@ -138,7 +138,7 @@ GoDOG (Golang Downloader Of GNSS)，是一款用Go语言开发的GNSS数据下�
         
         <img src="/medias/logo.png" class="logo-img circle responsive-img">
         
-        <div class="logo-name">My Third Universe</div>
+        <div class="logo-name">Yorick Jiang&#39;s Blog</div>
         <div class="logo-desc">
             
             Never really desperate, only the lost of the soul.
@@ -217,7 +217,7 @@ GoDOG (Golang Downloader Of GNSS)，是一款用Go语言开发的GNSS数据下�
         
         <li><div class="divider"></div></li>
         <li>
-            <a href="https://github.com/blinkfox/hexo-theme-matery" class="waves-effect waves-light" target="_blank">
+            <a href="https://github.com/yorickjiang/yorickjiang.github.io" class="waves-effect waves-light" target="_blank">
                 <i class="fab fa-github-square fa-fw"></i>Fork Me
             </a>
         </li>
@@ -274,7 +274,7 @@ GoDOG (Golang Downloader Of GNSS)，是一款用Go语言开发的GNSS数据下�
     }
 </style>
 
-<a href="https://github.com/blinkfox/hexo-theme-matery" class="github-corner tooltipped hide-on-med-and-down" target="_blank"
+<a href="https://github.com/yorickjiang/yorickjiang.github.io" class="github-corner tooltipped hide-on-med-and-down" target="_blank"
    data-tooltip="Fork Me" data-position="left" data-delay="50">
     <svg viewBox="0 0 250 250" aria-hidden="true">
         <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
@@ -450,7 +450,7 @@ GoDOG (Golang Downloader Of GNSS)，是一款用Go语言开发的GNSS数据下�
                 
                 <div class="post-date info-break-policy">
                     <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
-                    2026-01-26
+                    2026-01-30
                 </div>
                 
 
@@ -496,7 +496,7 @@ GoDOG (Golang Downloader Of GNSS)，是一款用Go语言开发的GNSS数据下�
 <p>GoDOG (Golang Downloader Of GNSS)，是一款用Go语言开发的GNSS数据下载软件。本文是该软件的使用说明。</p>
 </blockquote>
 <hr>
-<h2 id="1-GoDOG简介"><a href="#1-GoDOG简介" class="headerlink" title="1. GoDOG简介"></a>1. GoDOG简介</h2><p>　　GoDOG (Golang Downloader Of GNSS)，是一款用Go语言开发的开源GNSS数据下载软件。其代码及主要依赖文件可从该软件的<a target="_blank" rel="noopener" href="https://github.com/xunhou0222/GoDOG">GitHub主页</a>下载。</p>
+<h2 id="1-GoDOG简介"><a href="#1-GoDOG简介" class="headerlink" title="1. GoDOG简介"></a>1. GoDOG简介</h2><p>　　GoDOG (Golang Downloader Of GNSS)，是一款用Go语言开发的开源GNSS数据下载软件。其代码及主要依赖文件可从该软件的<a target="_blank" rel="noopener" href="https://github.com/yorickjiang/GoDOG">GitHub主页</a>下载。</p>
 <p>　　GoDOG的主要特色有：</p>
 <ul>
 <li><strong>跨平台</strong>：任何支持Go语言的系统均支持GoDOG</li>
@@ -528,7 +528,7 @@ GoDOG (Golang Downloader Of GNSS)，是一款用Go语言开发的GNSS数据下�
 <h2 id="3-使用方法"><a href="#3-使用方法" class="headerlink" title="3. 使用方法"></a>3. 使用方法</h2><h3 id="3-1-ToDOG"><a href="#3-1-ToDOG" class="headerlink" title="3.1 ToDOG"></a>3.1 ToDOG</h3><p>　　ToDOG用于为GoDOG提供IGS/MGEX监测站的信息文件，该文件可为GoDOG建立IGS/MGEX监测站长短名间的映射关系。终端执行命令：</p>
 <pre class="line-numbers language-shell" data-language="shell"><code class="language-shell">./ToDOG -IGS-sites-info ./input/SiteInfoIGS.json<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <p>可将IGS/MGEX监测站的信息保存至input文件夹下的SiteInfoIGS.json文件。</p>
-<h3 id="3-2-GoDOG"><a href="#3-2-GoDOG" class="headerlink" title="3.2 GoDOG"></a>3.2 GoDOG</h3><p>　　GoDOG依赖两个文件：资源文件（resource.json）与配置文件（config.json）。二者的模板均包含在<a target="_blank" rel="noopener" href="https://github.com/xunhou0222/GoDOG">GitHub主页</a>下的input文件夹内。</p>
+<h3 id="3-2-GoDOG"><a href="#3-2-GoDOG" class="headerlink" title="3.2 GoDOG"></a>3.2 GoDOG</h3><p>　　GoDOG依赖两个文件：资源文件（resource.json）与配置文件（config.json）。二者的模板均包含在<a target="_blank" rel="noopener" href="https://github.com/yorickjiang/GoDOG">GitHub主页</a>下的input文件夹内。</p>
 <h4 id="3-2-1-资源文件"><a href="#3-2-1-资源文件" class="headerlink" title="3.2.1 资源文件"></a>3.2.1 资源文件</h4><p>　　资源文件中的内容如下图所示：<br><img src="/images/GoDOG/resource.png" width="500"></p>
 <p>　　每个下载类型（例如，“rnx_IGS_daily”与“rnx_IGS_hourly”）均包含3个关键字：</p>
 <ul>
@@ -604,7 +604,7 @@ GoDOG (Golang Downloader Of GNSS)，是一款用Go语言开发的GNSS数据下�
                     </i>
                 </span>
                 <span class="reprint-info">
-                    <a href="http://xunhou0222.github.io/2026/01/26/godog-documentation/">http://xunhou0222.github.io/2026/01/26/godog-documentation/</a>
+                    <a href="http://yorickjiang.github.io/2026/01/26/godog-documentation/">http://yorickjiang.github.io/2026/01/26/godog-documentation/</a>
                 </span>
             </div>
             <div class="reprint__notice">
@@ -815,9 +815,9 @@ GoDOG (Golang Downloader Of GNSS)，是一款用Go语言开发的GNSS数据下�
     let gitalk = new Gitalk({
         clientID: '0b65ef6a40fee8b1bf92',
         clientSecret: '1affda53bfe1cf29f84779cea930f7df392ed760',
-        repo: 'xunhou0222.github.io',
-        owner: 'xunhou0222',
-        admin: "xunhou0222",
+        repo: 'yorickjiang.github.io',
+        owner: 'yorickjiang',
+        admin: "yorickjiang",
         id: '2026-01-26T16-55-36',
         distractionFreeMode: false  // Facebook-like distraction free mode
     });
@@ -832,272 +832,6 @@ GoDOG (Golang Downloader Of GNSS)，是一款用Go语言开发的GNSS数据下�
     
 
     
-
-    
-        <style>
-    .valine-card {
-        margin: 1.5rem auto;
-    }
-
-    .valine-card .card-content {
-        padding: 20px 20px 5px 20px;
-    }
-
-    #vcomments textarea {
-        box-sizing: border-box;
-        background: url("/") 100% 100% no-repeat;
-    }
-
-    #vcomments p {
-        margin: 2px 2px 10px;
-        font-size: 1.05rem;
-        line-height: 1.78rem;
-    }
-
-    #vcomments blockquote p {
-        text-indent: 0.2rem;
-    }
-
-    #vcomments a {
-        padding: 0 2px;
-        color: #4cbf30;
-        font-weight: 500;
-        text-decoration: none;
-    }
-
-    #vcomments img {
-        max-width: 100%;
-        height: auto;
-        cursor: pointer;
-    }
-
-    #vcomments ol li {
-        list-style-type: decimal;
-    }
-
-    #vcomments ol,
-    ul {
-        display: block;
-        padding-left: 2em;
-        word-spacing: 0.05rem;
-    }
-
-    #vcomments ul li,
-    ol li {
-        display: list-item;
-        line-height: 1.8rem;
-        font-size: 1rem;
-    }
-
-    #vcomments ul li {
-        list-style-type: disc;
-    }
-
-    #vcomments ul ul li {
-        list-style-type: circle;
-    }
-
-    #vcomments table, th, td {
-        padding: 12px 13px;
-        border: 1px solid #dfe2e5;
-    }
-
-    #vcomments table, th, td {
-        border: 0;
-    }
-
-    table tr:nth-child(2n), thead {
-        background-color: #fafafa;
-    }
-
-    #vcomments table th {
-        background-color: #f2f2f2;
-        min-width: 80px;
-    }
-
-    #vcomments table td {
-        min-width: 80px;
-    }
-
-    #vcomments h1 {
-        font-size: 1.85rem;
-        font-weight: bold;
-        line-height: 2.2rem;
-    }
-
-    #vcomments h2 {
-        font-size: 1.65rem;
-        font-weight: bold;
-        line-height: 1.9rem;
-    }
-
-    #vcomments h3 {
-        font-size: 1.45rem;
-        font-weight: bold;
-        line-height: 1.7rem;
-    }
-
-    #vcomments h4 {
-        font-size: 1.25rem;
-        font-weight: bold;
-        line-height: 1.5rem;
-    }
-
-    #vcomments h5 {
-        font-size: 1.1rem;
-        font-weight: bold;
-        line-height: 1.4rem;
-    }
-
-    #vcomments h6 {
-        font-size: 1rem;
-        line-height: 1.3rem;
-    }
-
-    #vcomments p {
-        font-size: 1rem;
-        line-height: 1.5rem;
-    }
-
-    #vcomments hr {
-        margin: 12px 0;
-        border: 0;
-        border-top: 1px solid #ccc;
-    }
-
-    #vcomments blockquote {
-        margin: 15px 0;
-        border-left: 5px solid #42b983;
-        padding: 1rem 0.8rem 0.3rem 0.8rem;
-        color: #666;
-        background-color: rgba(66, 185, 131, .1);
-    }
-
-    #vcomments pre {
-        font-family: monospace, monospace;
-        padding: 1.2em;
-        margin: .5em 0;
-        background: #272822;
-        overflow: auto;
-        border-radius: 0.3em;
-        tab-size: 4;
-    }
-
-    #vcomments code {
-        font-family: monospace, monospace;
-        padding: 1px 3px;
-        font-size: 0.92rem;
-        color: #e96900;
-        background-color: #f8f8f8;
-        border-radius: 2px;
-    }
-
-    #vcomments pre code {
-        font-family: monospace, monospace;
-        padding: 0;
-        color: #e8eaf6;
-        background-color: #272822;
-    }
-
-    #vcomments pre[class*="language-"] {
-        padding: 1.2em;
-        margin: .5em 0;
-    }
-
-    #vcomments code[class*="language-"],
-    pre[class*="language-"] {
-        color: #e8eaf6;
-    }
-
-    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
-        position: inherit;
-        margin-left: -1.3rem;
-        margin-right: 0.4rem;
-        margin-top: -1px;
-        vertical-align: middle;
-        left: unset;
-        visibility: visible;
-    }
-
-    #vcomments b,
-    strong {
-        font-weight: bold;
-    }
-
-    #vcomments dfn {
-        font-style: italic;
-    }
-
-    #vcomments small {
-        font-size: 85%;
-    }
-
-    #vcomments cite {
-        font-style: normal;
-    }
-
-    #vcomments mark {
-        background-color: #fcf8e3;
-        padding: .2em;
-    }
-
-    #vcomments table, th, td {
-        padding: 12px 13px;
-        border: 1px solid #dfe2e5;
-    }
-
-    table tr:nth-child(2n), thead {
-        background-color: #fafafa;
-    }
-
-    #vcomments table th {
-        background-color: #f2f2f2;
-        min-width: 80px;
-    }
-
-    #vcomments table td {
-        min-width: 80px;
-    }
-
-    #vcomments [type="checkbox"]:not(:checked), [type="checkbox"]:checked {
-        position: inherit;
-        margin-left: -1.3rem;
-        margin-right: 0.4rem;
-        margin-top: -1px;
-        vertical-align: middle;
-        left: unset;
-        visibility: visible;
-    }
-</style>
-
-<div class="card valine-card" data-aos="fade-up">
-    <div class="comment_headling" style="font-size: 20px; font-weight: 700; position: relative; padding-left: 20px; top: 15px; padding-bottom: 5px;">
-        <i class="fas fa-comments fa-fw" aria-hidden="true"></i>
-        <span>评论</span>
-    </div>
-    <div id="vcomments" class="card-content" style="display: grid">
-    </div>
-</div>
-
-<script src="/libs/valine/av-min.js"></script>
-<script src="/libs/valine/Valine.min.js"></script>
-<script>
-    new Valine({
-        el: '#vcomments',
-        appId: 'V7D20VK7R9I1uW9LqPP3mbrC-gzGzoHsz',
-        appKey: 'viKVqN63d2OOkblEz4aX7wkN',
-        notify: 'false' === 'true',
-        verify: 'false' === 'true',
-        visitor: 'false' === 'true',
-        avatar: 'wavatar',
-        pageSize: '10',
-        lang: 'zh-cn',
-        placeholder: '如果你没有GitHub账号，还可以在这里评论啦！'
-    });
-</script>
-
-<!--酷Q推送-->
-
 
     
 
@@ -1253,7 +987,7 @@ GoDOG (Golang Downloader Of GNSS)，是一款用Go语言开发的GNSS数据下�
 
         var url = document.location.href;
         newdiv.innerHTML += '<br />'
-            + '来源: My Third Universe<br />'
+            + '来源: Yorick Jiang&#39;s Blog<br />'
             + '文章作者: Yorick Jiang<br />'
             + '文章链接: <a href="' + url + '">' + url + '</a><br />'
             + '本文章著作权归作者所有，任何形式的转载都请注明出处。';
@@ -1463,7 +1197,7 @@ GoDOG (Golang Downloader Of GNSS)，是一款用Go语言开发的GNSS数据下�
             
         </div>
         <div class="col s12 m4 l4 social-link social-statis">
-    <a href="https://github.com/xunhou0222" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
+    <a href="https://github.com/yorickjiang" class="tooltipped" target="_blank" data-tooltip="访问我的GitHub" data-position="top" data-delay="50">
         <i class="fab fa-github"></i>
     </a>
 
@@ -1617,6 +1351,15 @@ $(function () {
 
     
 
+    
+        
+        <script type="text/javascript">
+            // 只在桌面版网页启用特效
+            var windowWidth = $(window).width();
+            if (windowWidth > 768) {
+                document.write('<script type="text/javascript" src="/libs/others/sakura.js"><\/script>');
+            }
+        </script>
     
 
     <!-- 雪花特效 -->
