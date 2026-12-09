@@ -443,21 +443,21 @@ GoDOG (Golang Downloader Of GNSS)，是一款用Go语言开发的GNSS数据下�
                 
                 <div class="post-date info-break-policy">
                     <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
-                    2026-01-26
+                    2026-12-09
                 </div>
                 
 
                 
                 <div class="post-date info-break-policy">
                     <i class="far fa-calendar-check fa-fw"></i>更新日期:&nbsp;&nbsp;
-                    2026-01-30
+                    2026-12-09
                 </div>
                 
 
                 
                 <div class="info-break-policy">
                     <i class="far fa-file-word fa-fw"></i>文章字数:&nbsp;&nbsp;
-                    2k
+                    1.9k
                 </div>
                 
 
@@ -502,17 +502,18 @@ GoDOG (Golang Downloader Of GNSS)，是一款用Go语言开发的GNSS数据下�
 <li><strong>跨平台</strong>：任何支持Go语言的系统均支持GoDOG</li>
 <li><strong>快速</strong>：利用Go语言的轻量级协程“goroutine”实现多个文件的并发下载，在网络条件良好的情况下，一分钟即可完成150个IGS/MGEX站单天观测数据文件下载</li>
 <li><strong>纯粹</strong>：纯粹Go语言开发，除Go语言本身的标准库外，不依赖wget、curl等任何第三方软件和第三方包，FTP/FTPS/HTTP/HTTPS等不同网络传输协议下的文件下载、文件解压以及CRINEX向RINEX的格式转换均在代码中实现</li>
-<li><strong>易拓展</strong>：支持IGS/MGEX观测数据RINEX O文件、IGS/MGEX分析中心精密轨道SP3文件与精密钟差产品RINEX CLK文件、导航电文RINEX N文件等GNSS领域常用的多种文件的下载。此外，用户可在json格式的资源中自定义下载类型，设置相应的下载链接、用户名和登录密码等信息，无需修改代码</li>
+<li><strong>易拓展</strong>：支持IGS/MGEX观测数据RINEX O文件、IGS/MGEX分析中心精密轨道SP3文件与精密钟差产品RINEX CLK文件、导航电文RINEX N文件等GNSS领域常用的多种文件的下载。此外，用户可在json格式的资源中自定义下载类型，设置相应的下载链接等信息，无需修改代码</li>
 </ul>
 <h2 id="2-编译与安装"><a href="#2-编译与安装" class="headerlink" title="2. 编译与安装"></a>2. 编译与安装</h2><h3 id="2-1-依赖"><a href="#2-1-依赖" class="headerlink" title="2.1 依赖"></a>2.1 依赖</h3><ul>
 <li>Go &gt;= 1.21</li>
 </ul>
 <p>　　安装GoDOG以前首先需要安装Go语言编译器，安装方法可参考golang官方文档中的<a target="_blank" rel="noopener" href="https://go.dev/doc/install">安装说明</a>，此处不再赘述。</p>
-<h3 id="2-2-编译GoDOG"><a href="#2-2-编译GoDOG" class="headerlink" title="2.2 编译GoDOG"></a>2.2 编译GoDOG</h3><p>　　GoDOG的代码在src文件夹下，其主要代码结构如下：<br><img src="/images/GoDOG/tree_src.png" width="250"></p>
+<h3 id="2-2-编译GoDOG与ToDOG"><a href="#2-2-编译GoDOG与ToDOG" class="headerlink" title="2.2 编译GoDOG与ToDOG"></a>2.2 编译GoDOG与ToDOG</h3><p>　　GoDOG的代码在src文件夹下，其主要代码结构如下：<br><img src="/images/GoDOG/tree_src.png" width="250"></p>
 <ul>
+<li><strong>cmd</strong> godog与todog分别为两个二进制可执行程序GoDOG与ToDOG的主函数入口，其中，ToDOG为GoDOG的辅助工具，目前，其主要功能为获取IGS官网上的IGS/MGEX监测站的信息，并将这些信息保存为json文件</li>
 <li><strong>crx2rnx</strong> 实现CRINEX文件转换为RINEX文件的功能</li>
 <li><strong>datetime</strong> 实现GNSS领域常用时间系统（例如，GPST、BDT、UTC等）以及常用时间格式（例如“年/月/日 时:分:秒”格式、“年/年积日/天内秒”、“周/周内秒”格式等）的转换功能</li>
-<li><strong>main</strong> 软件的main包，实现配置文件与资源文件的读取、文件并发下载及解压等主要功能</li>
+<li><strong>log</strong> 实现简单的彩色终端日志显示功能</li>
 <li><strong>network</strong> 实现FTP/FTPS/HTTP/HTTPS（HTTPS目前仅支持CDDIS数据中心）等不同网络传输协议下的文件下载功能</li>
 <li><strong>unzip</strong> 实现“.gz”与“.Z”等常用压缩格式的文件解压功能</li>
 </ul>
@@ -520,21 +521,19 @@ GoDOG (Golang Downloader Of GNSS)，是一款用Go语言开发的GNSS数据下�
 <pre class="line-numbers language-shell" data-language="shell"><code class="language-shell">go build -o <span class="token punctuation">..</span>/GoDOG ./main<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 
 <p>上述命令中，“../GoDOG”表示编译生成的可执行程序将位于src的上级路径，且可执行程序的名字为“GoDOG”。</p>
-<h3 id="2-3-编译ToDOG"><a href="#2-3-编译ToDOG" class="headerlink" title="2.3 编译ToDOG"></a>2.3 编译ToDOG</h3><p>　　GoDOG的代码除src文件夹外，还有一个tool文件夹，该文件夹为辅助工具“ToDOG”的代码。tool文件夹的结构如下图所示：<br><img src="/images/GoDOG/tree_tool.png" width="150"></p>
-<p>　　ToDOG的编译方式与GoDOG类似，在tool文件夹下打开终端，输入以下命令：</p>
+<p>　　ToDOG的编译方式与GoDOG类似，同样在src文件夹下打开终端，输入以下命令：</p>
 <pre class="line-numbers language-shell" data-language="shell"><code class="language-shell">go build -o <span class="token punctuation">..</span>/ToDOG ./main<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 
-<p>　　目前，ToDOG的主要功能为获取IGS官网上的IGS/MGEX监测站的信息，并将这些信息保存为json文件。</p>
 <h2 id="3-使用方法"><a href="#3-使用方法" class="headerlink" title="3. 使用方法"></a>3. 使用方法</h2><h3 id="3-1-ToDOG"><a href="#3-1-ToDOG" class="headerlink" title="3.1 ToDOG"></a>3.1 ToDOG</h3><p>　　ToDOG用于为GoDOG提供IGS/MGEX监测站的信息文件，该文件可为GoDOG建立IGS/MGEX监测站长短名间的映射关系。终端执行命令：</p>
-<pre class="line-numbers language-shell" data-language="shell"><code class="language-shell">./ToDOG -IGS-sites-info ./input/SiteInfoIGS.json<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<pre class="line-numbers language-shell" data-language="shell"><code class="language-shell">./ToDOG -igs-site-info ./input/SiteInfoIGS.json<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <p>可将IGS/MGEX监测站的信息保存至input文件夹下的SiteInfoIGS.json文件。</p>
 <h3 id="3-2-GoDOG"><a href="#3-2-GoDOG" class="headerlink" title="3.2 GoDOG"></a>3.2 GoDOG</h3><p>　　GoDOG依赖两个文件：资源文件（resource.json）与配置文件（config.json）。二者的模板均包含在<a target="_blank" rel="noopener" href="https://github.com/yorickjiang/GoDOG">GitHub主页</a>下的input文件夹内。</p>
 <h4 id="3-2-1-资源文件"><a href="#3-2-1-资源文件" class="headerlink" title="3.2.1 资源文件"></a>3.2.1 资源文件</h4><p>　　资源文件中的内容如下图所示：<br><img src="/images/GoDOG/resource.png" width="500"></p>
 <p>　　每个下载类型（例如，“rnx_IGS_daily”与“rnx_IGS_hourly”）均包含3个关键字：</p>
 <ul>
-<li><strong>sources</strong> 该下载类型的下载链接模版列表，GoDOG下载该类型的文件时，按照sources里设置的下载链接顺序，依次尝试下载。sources包含3个关键字：url，username，password。其中，url为下载链接模版；username与password为登录用户名与密码，仅在通过CDDIS分析中心下载文件时需要</li>
 <li><strong>time system</strong> url下载链接模版中与时间相关的部分的时间系统。目前支持的时间系统有：TAI，TT，UTC，GPST，GLONASST，BDT，GST</li>
 <li><strong>interval</strong> 文件更新周期，单位为秒</li>
+<li><strong>URLs</strong> 该下载类型的下载链接模版列表，GoDOG下载该类型的文件时，按照设置的下载链接顺序，依次尝试下载。</li>
 </ul>
 <h4 id="3-2-2-配置文件"><a href="#3-2-2-配置文件" class="headerlink" title="3.2.2 配置文件"></a>3.2.2 配置文件</h4><p>　　配置文件中的内容如下图所示：<br><img src="/images/GoDOG/config.png" width="500"></p>
 <p>　　配置文件中有5个配置参数：</p>
@@ -543,11 +542,11 @@ GoDOG (Golang Downloader Of GNSS)，是一款用Go语言开发的GNSS数据下�
 <li><strong>end time</strong> 所需下载文件的时间范围的结束时间，其格式与“start time”相同。注意，时间范围为“前开后闭”区间，即包含开始时间，不包含结束时间</li>
 <li><strong>goroutine num</strong> 并发下载时使用的最大“goroutine”协程数目</li>
 <li><strong>retry num</strong> GoDOG下载该类型的文件时，按照设置的下载链接列表，依次尝试下载，如果列表中全部下载链接均下载失败，则认为本次下载失败。“retry num”是首次下载失败后，继续重新尝试下载的次数</li>
+<li><strong>accounts</strong> 按主机配置的用户名与密码，不配置则默认为”anonymous”。目前仅<em><a target="_blank" rel="noopener" href="https://cddis.nasa.gov/">https://cddis.nasa.gov</a></em>需要</li>
 <li><strong>tasks</strong> 下载任务列表。每一个任务可有8个关键字。<ul>
 <li><strong>type</strong> 下载类型。必选参数。必须是资源文件中包含的下载类型。</li>
 <li><strong>information</strong> 信息文件路径。可选参数。目前，仅在下载IGS/MGEX监测站观测数据文件时使用，用于提供IGS/MGEX监测站的长短名间的映射关系。IGS/MGEX监测站所需的信息文件可通过ToDOG下载，下载方式前文已有描述。</li>
 <li><strong>path</strong> 下载后的文件保存路径模板。必选参数</li>
-<li><strong>decompress</strong> 是否解压文件。可选参数，默认false，即不解压。注意，即使不解压文件时，下载后的压缩文件也会根据“path”配置参数中设置的文件保存路径模板进行重命名。</li>
 <li><strong>force</strong> 待下载的文件已存在时，是否重新下载并覆盖原文件。可选参数，默认false，即不重新下载。</li>
 <li><strong>backword</strong> 额外下载“start time”配置参数中设置的开始时间之前一段时间的文件，单位为秒。可选参数，默认为0</li>
 <li><strong>forward</strong> 额外下载“end time”配置参数中设置的结束时间之后一段时间的文件，单位为秒。可选参数，默认为0</li>
@@ -604,7 +603,7 @@ GoDOG (Golang Downloader Of GNSS)，是一款用Go语言开发的GNSS数据下�
                     </i>
                 </span>
                 <span class="reprint-info">
-                    <a href="http://yorickjiang.github.io/2026/01/26/godog-documentation/">http://yorickjiang.github.io/2026/01/26/godog-documentation/</a>
+                    <a href="http://yorickjiang.github.io/2026/12/09/godog-documentation/">http://yorickjiang.github.io/2026/12/09/godog-documentation/</a>
                 </span>
             </div>
             <div class="reprint__notice">
@@ -818,7 +817,7 @@ GoDOG (Golang Downloader Of GNSS)，是一款用Go语言开发的GNSS数据下�
         repo: 'yorickjiang.github.io',
         owner: 'yorickjiang',
         admin: "yorickjiang",
-        id: '2026-01-26T16-55-36',
+        id: '2026-12-09T15-24-13',
         distractionFreeMode: false  // Facebook-like distraction free mode
     });
 
@@ -848,17 +847,18 @@ GoDOG (Golang Downloader Of GNSS)，是一款用Go语言开发的GNSS数据下�
 <article id="prenext-posts" class="prev-next articles">
     <div class="row article-row">
         
-        <div class="article col s12 m6" data-aos="fade-up">
+        <div class="article col s12 m6" data-aos="fade-up" data-aos="fade-up">
             <div class="article-badge left-badge text-color">
-                <i class="fas fa-chevron-left"></i>&nbsp;上一篇</div>
+                <i class="far fa-dot-circle"></i>&nbsp;本篇
+            </div>
             <div class="card">
-                <a href="/2026/02/05/songs/">
+                <a href="/2026/12/09/godog-documentation/">
                     <div class="card-image">
                         
                         
-                        <img src="/medias/featureimages/17.jpg" class="responsive-img" alt="歌词">
+                        <img src="/medias/featureimages/9.jpg" class="responsive-img" alt="GoDOG使用说明">
                         
-                        <span class="card-title">歌词</span>
+                        <span class="card-title">GoDOG使用说明</span>
                     </div>
                 </a>
                 <div class="card-content article-content">
@@ -868,26 +868,31 @@ GoDOG (Golang Downloader Of GNSS)，是一款用Go语言开发的GNSS数据下�
                         
                     </div>
                     <div class="publish-info">
-                        <span class="publish-date">
-                            <i class="far fa-clock fa-fw icon-date"></i>2026-02-05
-                        </span>
+                            <span class="publish-date">
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-09
+                            </span>
                         <span class="publish-author">
                             
                             <i class="fas fa-bookmark fa-fw icon-category"></i>
                             
-                            <a href="/categories/%E8%87%AA%E8%A8%80%E8%87%AA%E8%AF%AD/" class="post-category">
-                                    自言自语
+                            <a href="/categories/golang/" class="post-category">
+                                    golang
                                 </a>
                             
                             
                         </span>
                     </div>
                 </div>
+
                 
                 <div class="card-action article-tags">
                     
-                    <a href="/tags/%E6%AD%8C%E8%AF%8D/">
-                        <span class="chip bg-color">歌词</span>
+                    <a href="/tags/golang/">
+                        <span class="chip bg-color">golang</span>
+                    </a>
+                    
+                    <a href="/tags/GNSS/">
+                        <span class="chip bg-color">GNSS</span>
                     </a>
                     
                 </div>
@@ -901,13 +906,13 @@ GoDOG (Golang Downloader Of GNSS)，是一款用Go语言开发的GNSS数据下�
                 下一篇&nbsp;<i class="fas fa-chevron-right"></i>
             </div>
             <div class="card">
-                <a href="/2023/11/18/wsl-huan-jing-qian-yi/">
+                <a href="/2026/05/11/arch-linux-an-zhuang-jiao-cheng/">
                     <div class="card-image">
                         
                         
-                        <img src="/medias/featureimages/2.jpg" class="responsive-img" alt="WSL环境迁移">
+                        <img src="/medias/featureimages/20.jpg" class="responsive-img" alt="Arch Linux及KDE Plasma桌面环境安装">
                         
-                        <span class="card-title">WSL环境迁移</span>
+                        <span class="card-title">Arch Linux及KDE Plasma桌面环境安装</span>
                     </div>
                 </a>
                 <div class="card-content article-content">
@@ -918,14 +923,14 @@ GoDOG (Golang Downloader Of GNSS)，是一款用Go语言开发的GNSS数据下�
                     </div>
                     <div class="publish-info">
                             <span class="publish-date">
-                                <i class="far fa-clock fa-fw icon-date"></i>2023-11-18
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-05-11
                             </span>
                         <span class="publish-author">
                             
                             <i class="fas fa-bookmark fa-fw icon-category"></i>
                             
-                            <a href="/categories/Windows/" class="post-category">
-                                    Windows
+                            <a href="/categories/linux/" class="post-category">
+                                    linux
                                 </a>
                             
                             
@@ -935,12 +940,16 @@ GoDOG (Golang Downloader Of GNSS)，是一款用Go语言开发的GNSS数据下�
                 
                 <div class="card-action article-tags">
                     
-                    <a href="/tags/WSL/">
-                        <span class="chip bg-color">WSL</span>
+                    <a href="/tags/linux/">
+                        <span class="chip bg-color">linux</span>
                     </a>
                     
-                    <a href="/tags/Windows/">
-                        <span class="chip bg-color">Windows</span>
+                    <a href="/tags/arch-Linux/">
+                        <span class="chip bg-color">arch Linux</span>
+                    </a>
+                    
+                    <a href="/tags/KDE/">
+                        <span class="chip bg-color">KDE</span>
                     </a>
                     
                 </div>
