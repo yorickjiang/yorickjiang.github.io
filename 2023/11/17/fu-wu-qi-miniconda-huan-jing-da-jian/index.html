@@ -1307,6 +1307,45 @@ $(function () {
     </a>
 </div>
 
+    <link rel="stylesheet" href="/time-converter/time-converter.css">
+
+<button type="button" class="tc-sidebar-toggle" data-role="sidebar-toggle" aria-controls="time-converter-sidebar" aria-expanded="false">
+    <i class="fas fa-clock" aria-hidden="true"></i>
+    <span>时间转换</span>
+</button>
+
+<div class="tc-sidebar-backdrop" data-role="sidebar-backdrop" hidden></div>
+
+<aside id="time-converter-sidebar" class="tc-sidebar" aria-hidden="true" aria-labelledby="tc-sidebar-title">
+    <div class="tc-sidebar-header">
+        <h2 id="tc-sidebar-title">GNSS时间转换</h2>
+        <button type="button" class="tc-sidebar-close" data-role="sidebar-close" aria-label="隐藏时间转换">×</button>
+    </div>
+    <p class="tc-intro">
+        支持 TAI、TT、UTC、GPST、GLONASST、BDT、GST。输入任一格式后点击转换；留空则填入当前 UTC 时间。
+    </p>
+
+    <div id="time-converter">
+        <div class="tc-tabs" data-role="tabs" role="tablist" aria-label="时间系统"></div>
+        <div class="tc-panel" data-role="fields"></div>
+        <div class="tc-actions">
+            <button type="button" class="tc-convert" data-role="convert">转换</button>
+        </div>
+
+        <div class="tc-error" data-role="error" hidden>
+            <div class="tc-error-dialog" role="alertdialog" aria-labelledby="tc-error-title" aria-describedby="tc-error-text">
+                <div class="tc-error-mark">!</div>
+                <div class="tc-error-title" id="tc-error-title">FATAL</div>
+                <div class="tc-error-text" id="tc-error-text">输入的时间错误!</div>
+                <button type="button" class="tc-error-close" data-role="error-close">确定</button>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<script src="/time-converter/time.js"></script>
+<script src="/time-converter/app.js"></script>
+
 
     <script src="/libs/materialize/materialize.min.js"></script>
     <script src="/libs/masonry/masonry.pkgd.min.js"></script>
