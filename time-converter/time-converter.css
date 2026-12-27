@@ -49,11 +49,15 @@
   top: 0;
   right: 0;
   z-index: 1102;
+  display: flex;
+  flex-direction: column;
   width: min(440px, 100vw);
   height: 100vh;
-  padding: 20px 18px 28px;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: 0;
   box-sizing: border-box;
-  overflow: auto;
+  overflow: hidden;
   background: #fff;
   box-shadow: -8px 0 24px rgba(0, 0, 0, 0.16);
   transform: translateX(100%);
@@ -69,7 +73,20 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 12px;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 20px 18px 12px;
+  background: #fff;
+}
+
+.tc-sidebar-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 0 18px calc(28px + env(safe-area-inset-bottom, 0px));
 }
 
 .tc-sidebar-header h2 {

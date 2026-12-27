@@ -1366,23 +1366,25 @@ $(function () {
         <h2 id="tc-sidebar-title">GNSS时间转换</h2>
         <button type="button" class="tc-sidebar-close" data-role="sidebar-close" aria-label="隐藏时间转换">×</button>
     </div>
-    <p class="tc-intro">
-        支持 TAI、TT、UTC、GPST、GLONASST、BDT、GST。输入任一格式后点击转换；留空则填入当前 UTC 时间。
-    </p>
+    <div class="tc-sidebar-body" data-role="sidebar-body">
+        <p class="tc-intro">
+            支持 TAI、TT、UTC、GPST、GLONASST、BDT、GST。输入任一格式后点击转换；留空则填入当前 UTC 时间。
+        </p>
 
-    <div id="time-converter">
-        <div class="tc-tabs" data-role="tabs" role="tablist" aria-label="时间系统"></div>
-        <div class="tc-panel" data-role="fields"></div>
-        <div class="tc-actions">
-            <button type="button" class="tc-convert" data-role="convert">转换</button>
-        </div>
+        <div id="time-converter">
+            <div class="tc-tabs" data-role="tabs" role="tablist" aria-label="时间系统"></div>
+            <div class="tc-panel" data-role="fields"></div>
+            <div class="tc-actions">
+                <button type="button" class="tc-convert" data-role="convert">转换</button>
+            </div>
 
-        <div class="tc-error" data-role="error" hidden>
-            <div class="tc-error-dialog" role="alertdialog" aria-labelledby="tc-error-title" aria-describedby="tc-error-text">
-                <div class="tc-error-mark">!</div>
-                <div class="tc-error-title" id="tc-error-title">FATAL</div>
-                <div class="tc-error-text" id="tc-error-text">输入的时间错误!</div>
-                <button type="button" class="tc-error-close" data-role="error-close">确定</button>
+            <div class="tc-error" data-role="error" hidden>
+                <div class="tc-error-dialog" role="alertdialog" aria-labelledby="tc-error-title" aria-describedby="tc-error-text">
+                    <div class="tc-error-mark">!</div>
+                    <div class="tc-error-title" id="tc-error-title">FATAL</div>
+                    <div class="tc-error-text" id="tc-error-text">输入的时间错误!</div>
+                    <button type="button" class="tc-error-close" data-role="error-close">确定</button>
+                </div>
             </div>
         </div>
     </div>

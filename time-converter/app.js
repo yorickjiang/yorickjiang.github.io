@@ -8,10 +8,11 @@
 
   const root = document.getElementById('time-converter');
   const sidebar = document.getElementById('time-converter-sidebar');
+  const sidebarBody = document.querySelector('[data-role="sidebar-body"]');
   const toggleBtn = document.querySelector('[data-role="sidebar-toggle"]');
   const closeBtn = document.querySelector('[data-role="sidebar-close"]');
   const backdrop = document.querySelector('[data-role="sidebar-backdrop"]');
-  if (!root || !sidebar || !toggleBtn || !closeBtn || !backdrop) {
+  if (!root || !sidebar || !sidebarBody || !toggleBtn || !closeBtn || !backdrop) {
     return;
   }
 
@@ -170,6 +171,7 @@
     current = button.getAttribute('data-sys');
     renderTabs();
     renderFields();
+    sidebarBody.scrollTop = 0;
   });
 
   fieldsEl.addEventListener('keydown', function (event) {
